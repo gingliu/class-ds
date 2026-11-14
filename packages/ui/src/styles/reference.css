@@ -1,0 +1,11 @@
+/*
+ * Build-time only (not shipped). Every component CSS Module starts with
+ * `@reference "../../styles/reference.css";` to get the Tailwind theme,
+ * variants and token utilities for `@apply` without emitting any CSS.
+ */
+/* theme(inline): utilities get literal values instead of var(--spacing) etc.,
+   so the compiled CSS needs no Tailwind theme variables at runtime. */
+@import "tailwindcss" theme(inline);
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "./theme.css";

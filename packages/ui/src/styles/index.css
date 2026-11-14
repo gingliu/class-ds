@@ -1,0 +1,36 @@
+/*
+ * Entry for dist/styles.css: layer order, tokens, base defaults and the few
+ * utilities the markup uses. Vite appends every component's CSS Module after
+ * this.
+ */
+
+/* Pin the layer order so a consumer's Tailwind utilities beat component styles. */
+@layer theme, base, components, utilities;
+
+/* Utilities the component markup uses directly; nothing is scanned. */
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@import "./tokens.css";
+
+@reference "./reference.css";
+@source inline("sr-only");
+
+/* The only Tailwind theme variable read at runtime: tw-animate-css slide
+   utilities (Tooltip) compute `calc(2 * var(--spacing))`. */
+@layer theme {
+  :root,
+  :host {
+    --spacing: 0.25rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+}
