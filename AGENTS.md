@@ -6,21 +6,21 @@ app in the sibling folder `../class-advanced-w1`. From that point this repo
 is the source of truth. The app keeps its own copy and nothing syncs the two,
 so change components here.
 
-- Publishing is planned for Week 4. Until then `packages/ui` keeps
-  `"private": true` and version `0.0.0`. Leave `npm publish`, `npm login`
-  and version bumps to the user.
-- `@class-ds/ui` is a placeholder name; before publishing it becomes a scope
-  the user owns on npm.
-- `apps/` is reserved for Storybook, which comes next.
+- The first npm release (`0.1.0`, MIT) is prepared but not published.
+  `@class-ds/ui` is a placeholder name; it becomes `@<npm username>/ui` once
+  the user is logged in to npm. `npm login`, OTPs and `npm publish` are the
+  user's to run or approve.
+- `apps/storybook` is the visual check for the library (see "Storybook").
 
 ## Commands
 
 Run from the repo root; scripts fan out to the workspaces.
 
-- **Done gate:** `npm run typecheck`, `npm run lint`, `npm run build` and
-  `npm pack --dry-run -w @class-ds/ui` all pass, and the tarball lists only
-  `dist/`, `README.md` and `package.json`. There is no test runner and no
-  visual check until Storybook exists.
+- **Done gate:** `npm run typecheck`, `npm run lint`, `npm run build`,
+  `npm run build-storybook` and `npm pack --dry-run -w @class-ds/ui` all
+  pass, and the tarball lists only `dist/`, `LICENSE`, `README.md` and
+  `package.json`. There is no test runner.
+- `npm run storybook` serves Storybook on port 6006.
 - `npm run format` covers `.ts`, `.tsx`, `.css`, `.json` and `.md`.
 
 ## Build (`packages/ui/vite.config.ts`)
@@ -111,3 +111,42 @@ Vite 8 library mode. These choices are easy to break:
 - Portal content (`DialogContent`, `TooltipContent`) takes a `container` prop
   so it can render inside a theme scope; give new portal components the same
   prop.
+
+## Storybook (`apps/storybook`)
+
+Storybook 10 with the React + Vite framework. Stories live in
+`apps/storybook/stories/`, one `<Name>.stories.tsx` per component. Every
+component in `packages/ui/src/components` has one; a new component gets one
+too. Follow `Button.stories.tsx`: a Playground wired to every prop, then
+overview stories for variants, sizes and states, laid out with the shared
+pieces in `stories/helpers.tsx`.
+
+- **Stories render the library source, not `dist`.** They import
+  `@class-ds/ui` like a consumer, but the Vite alias in `.storybook/main.ts`
+  and the `paths` entry in `apps/storybook/tsconfig.json` point it at
+  `packages/ui/src/index.ts`. Keep the two in sync. No library build is
+  needed, and component edits hot-reload.
+- `.storybook/preview.ts` imports `packages/ui/src/styles/index.css` as its
+  own module. An `@import` from `preview.css` breaks its
+  `@reference "./reference.css"`, which Tailwind then resolves next to
+  `preview.css`.
+- The library ships no reset and no fonts, so the canvas adds Tailwind
+  preflight (`preview.css`) and Geist / Geist Mono from Google Fonts
+  (`preview-head.html`), as a consuming app would.
+- The toolbar theme switch (`@storybook/addon-themes`) puts `.light` or
+  `.dark` on `<html>`.
+- Hover, focus-visible and active are forced with
+  `storybook-addon-pseudo-states`: give the element a class from `forced`
+  and set the story's `parameters` to `forcedStates` (both in
+  `helpers.tsx`).
+- Stories that open a modal or hold popovers open (`Dialog` Open/Confirm,
+  `Tooltip` Sides/Alignment) are tagged `!autodocs`, so they stay off the
+  docs page, where they would cover it.
+- Variant and size option lists are built from
+  `satisfies Record<ButtonVariant, …>` objects, so a story stops
+  type-checking when the component's unions change. Do the same for other
+  components.
+- The workspace package is named `class-ds-storybook`. A workspace named
+  `storybook` would take over `node_modules/storybook` and break the CLI.
+- The a11y panel runs axe on every story. Findings are defects in the
+  component, not the story.

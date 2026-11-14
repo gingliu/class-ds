@@ -1,0 +1,15 @@
+/*
+ * Preview canvas styles. The library ships no CSS reset, so the canvas adds
+ * Tailwind's preflight the way a Tailwind consumer would. The library's own
+ * global styles load next, from preview.ts.
+ */
+@layer theme, base, components, utilities;
+
+@import "tailwindcss/preflight.css" layer(base);
+
+/* Fonts the consuming app is expected to provide (see preview-head.html). */
+:root {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Geist Mono", ui-monospace, monospace;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
