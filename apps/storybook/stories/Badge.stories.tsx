@@ -2,6 +2,8 @@ import { Badge, type BadgeVariant } from "@class-ds/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowUpRight, BadgeCheck } from "lucide-react"
 
+import guideline from "../../../packages/ui/src/components/Badge/Badge.md?raw"
+import { usage } from "./docs-page"
 import { forced, forcedStates, Grid, Header, Row, Stack } from "./helpers"
 
 // Fails type-checking when Badge's variants change (see Button.stories.tsx).
@@ -18,6 +20,8 @@ const meta = {
   title: "Components/Badge",
   component: Badge,
   tags: ["autodocs"],
+  // Guideline: packages/ui/src/components/Badge/Badge.md
+  parameters: usage({ imports: ["Badge"], guideline }),
   args: {
     children: "Badge",
     variant: "default",

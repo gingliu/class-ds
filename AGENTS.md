@@ -82,11 +82,15 @@ Vite 8 library mode. These choices are easy to break:
   `cn` package, so a consumer's `className` is the override hook. Name module
   classes after the part (`.root`, `.content`, `.header`), not after looks.
 - Copy the module header from `Button.module.css`:
-  `@reference "../../styles/reference.css";`, the scoped `dark` variant
-  redeclared with `:global(.dark)` / `:global(.light)`, then
+  `@reference "../../styles/reference.css";`, then
   `@layer theme, base, components, utilities;`, with every rule inside
   `@layer components`. That layering is what lets a consumer's utilities win
   without `!`.
+- A module that uses `dark:` also redeclares the scoped `dark` variant with
+  `:global(.dark)` / `:global(.light)`, between `@reference` and `@layer`
+  (copy it from `Button.module.css`). The variant inherited through
+  `@reference` names `.dark` and `.light`, which CSS Modules would hash, so
+  `dark:` would never match. A module without `dark:` leaves the line out.
 - Variants are semantic props (`variant`, `size`) typed as string unions
   exported next to the component (`ButtonVariant`, `ButtonSize`), rendered as
   `data-variant` / `data-size`, and styled as
@@ -150,3 +154,37 @@ pieces in `stories/helpers.tsx`.
   `storybook` would take over `node_modules/storybook` and break the CLI.
 - The a11y panel runs axe on every story. Findings are defects in the
   component, not the story.
+
+### Docs pages and usage guidelines
+
+Every component's docs page is `ComponentDocsPage` (`stories/docs-page.tsx`,
+set in `.storybook/preview.ts`): title, an "Import and use" section, the live
+example and props, the usage guideline, then every story. Each story file's
+meta feeds it with `parameters: usage({ imports, guideline })`.
+
+- `imports` lists the named exports a consumer needs, in usage order. It is
+  type-checked against the library's exports, and the package name comes
+  from `packages/ui/package.json`, so the install and import lines never
+  need editing by hand.
+- A usage guideline is `<Name>.md` beside the component in
+  `packages/ui/src/components/<Name>/`, and it is the only copy. The story
+  file imports it with `?raw` and passes it as `guideline`. Every component
+  has one; a new component gets one too.
+
+**When a component's `.md` changes, update its story file in the same
+change:**
+
+- **New `.md`:** import it in `<Name>.stories.tsx` and add it to `usage(...)`
+  as `guideline`, or the docs page won't show it.
+- **Example or story references:** the `.md` Example comes from a story, and
+  every "<Name> › <Story>" it mentions must exist under that exact name. If
+  the `.md` changes its example or names a story, add or rename the story to
+  match.
+- **Props, variants, sizes or states:** when the `.md` documents one the
+  stories don't show, add it to the Playground controls and the overview
+  stories. When a story or the component changes them, update the `.md`.
+- **Exports:** when the `.md` (or the component) adds a part people import,
+  add it to `imports`.
+- **Check:** open the component's docs page in Storybook and confirm the
+  guideline, the import lines and the referenced stories all render, then
+  run the done gate.
