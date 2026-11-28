@@ -16,10 +16,15 @@ so change components here.
 
 Run from the repo root; scripts fan out to the workspaces.
 
-- **Done gate:** `npm run typecheck`, `npm run lint`, `npm run build`,
-  `npm run build-storybook` and `npm pack --dry-run -w @class-ds/ui` all
-  pass, and the tarball lists only `dist/`, `LICENSE`, `README.md` and
-  `package.json`. There is no test runner.
+- **Done gate:** `npm run check:components`, `typecheck`, `lint`,
+  `format:check`, `build`, `build-storybook` and `check:pack` all pass.
+  `check:components` fails when a component lacks its files, `.md`, story
+  or export; `check:pack` fails when the tarball holds anything besides
+  `dist/`, `LICENSE`, `README.md` and `package.json`. There is no test
+  runner.
+- **CI:** `.github/workflows/ci.yml` runs the done gate on every pull request
+  into `main`, on the Node version in `.nvmrc`. Keep its steps and the done
+  gate in sync.
 - `npm run storybook` serves Storybook on port 6006.
 - `npm run format` covers `.ts`, `.tsx`, `.css`, `.json` and `.md`.
 
