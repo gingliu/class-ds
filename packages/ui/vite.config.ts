@@ -1,4 +1,4 @@
-import { cpSync } from "node:fs"
+import { cpSync, existsSync, mkdirSync, readdirSync } from "node:fs"
 import { resolve } from "node:path"
 
 import tailwindcss from "@tailwindcss/postcss"
@@ -63,6 +63,22 @@ export default defineConfig({
           resolve(import.meta.dirname, "src/styles/theme.css"),
           resolve(import.meta.dirname, "dist/theme.css")
         )
+      },
+    },
+    {
+      // Ship each component's usage guideline as dist/docs/<Name>.md, so
+      // people and coding agents can read it in node_modules.
+      name: "copy-guidelines",
+      closeBundle() {
+        const components = resolve(import.meta.dirname, "src/components")
+        const docs = resolve(import.meta.dirname, "dist/docs")
+        mkdirSync(docs, { recursive: true })
+        for (const name of readdirSync(components)) {
+          const guideline = resolve(components, name, `${name}.md`)
+          if (existsSync(guideline)) {
+            cpSync(guideline, resolve(docs, `${name}.md`))
+          }
+        }
       },
     },
   ],

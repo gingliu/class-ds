@@ -4,7 +4,7 @@ import {
   TooltipContent,
   TooltipProvider,
   TooltipTrigger,
-} from "@class-ds/ui"
+} from "@gingliu/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Bold, Italic, Underline } from "lucide-react"
 

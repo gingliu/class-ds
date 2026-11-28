@@ -1,4 +1,4 @@
-import { Button, type ButtonSize, type ButtonVariant } from "@class-ds/ui"
+import { Button, type ButtonSize, type ButtonVariant } from "@gingliu/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowRight, Plus, Trash2 } from "lucide-react"
 import { fn } from "storybook/test"

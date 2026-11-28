@@ -1,6 +1,6 @@
 import { type ComponentProps, useId } from "react"
 
-import { Input, Label } from "@class-ds/ui"
+import { Input, Label } from "@gingliu/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Mail } from "lucide-react"
 

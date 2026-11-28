@@ -1,4 +1,4 @@
-// Public API. Styles ship separately as "@class-ds/ui/styles.css"; the build
+// Public API. Styles ship separately as "@gingliu/ui/styles.css"; the build
 // adds styles/index.css to it (see vite.config.ts).
 export * from "./components/Badge"
 export * from "./components/Button"
