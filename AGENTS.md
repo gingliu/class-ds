@@ -24,8 +24,14 @@ Run from the repo root; scripts fan out to the workspaces.
   `dist/`, `LICENSE`, `README.md` and `package.json`, or misses a guideline
   in `dist/docs/`. There is no test runner.
 - **CI:** `.github/workflows/ci.yml` runs the done gate on every pull request
-  into `main`, on the Node version in `.nvmrc`. Keep its steps and the done
-  gate in sync.
+  into `main` or `develop`, on the Node version in `.nvmrc`. Keep its steps
+  and the done gate in sync.
+- **Branch rules:** the GitHub ruleset "Protect main and develop" allows
+  changes to `main` and `develop` only through a PR, with the "Done gate"
+  check green, the branch up to date and every conversation resolved. No
+  direct or force pushes, no deletion, and no bypass, admins included. Keep
+  the job name "Done gate" in `ci.yml`, or the required check never reports
+  and every PR stays blocked.
 - `npm run storybook` serves Storybook on port 6006.
 - `npm run format` covers `.ts`, `.tsx`, `.css`, `.json` and `.md`.
 

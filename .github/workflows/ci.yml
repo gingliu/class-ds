@@ -1,11 +1,11 @@
-# Runs the AGENTS.md done gate on every pull request into main.
-# To block merging until it passes, make the "Done gate" check required in
-# GitHub: Settings → Branches → branch protection rule for main.
+# Runs the AGENTS.md done gate on every pull request into main or develop.
+# The "Done gate" job is a required status check in the "Protect main and
+# develop" ruleset (Settings → Rules → Rulesets); renaming the job breaks it.
 name: CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, develop]
 
 permissions:
   contents: read
