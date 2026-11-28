@@ -139,7 +139,7 @@ Write the report in the format at the end. Finish there.
   and `forcedStates` from `helpers.tsx`.
 - **T5** _each_: the meta has `parameters: usage({ imports, guideline })`, and
   `imports` lists every export a consumer needs, in usage order.
-- **T6**: the `@class-ds/ui` alias in `.storybook/main.ts` and the `paths`
+- **T6**: the `@gingliu/ui` alias in `.storybook/main.ts` and the `paths`
   entry in `apps/storybook/tsconfig.json` point at the same file.
 
 ### Component docs (`<Name>.md`)
@@ -163,7 +163,7 @@ Write the report in the format at the end. Finish there.
 - **G2**: `npm run lint` passes.
 - **G3**: `npx prettier --check` passes on the changed files.
 - **G4**: `npm run build`, `npm run build-storybook` and
-  `npm pack --dry-run -w @class-ds/ui` pass, and the tarball lists only
+  `npm pack --dry-run -w @gingliu/ui` pass, and the tarball lists only
   `dist/`, `LICENSE`, `README.md` and `package.json`. These write output, so
   this item is **can't check**; name the commands.
 - **G5** _each_: the a11y panel shows no new axe violations on the touched

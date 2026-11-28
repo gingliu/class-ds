@@ -25,9 +25,9 @@ const config: StorybookConfig = {
   async viteFinal(viteConfig) {
     const { mergeConfig } = await import("vite")
     return mergeConfig(viteConfig, {
-      // Stories import "@class-ds/ui" like a consumer would, but get the
+      // Stories import "@gingliu/ui" like a consumer would, but get the
       // package source (not dist), so component edits hot-reload.
-      resolve: { alias: [{ find: /^@class-ds\/ui$/, replacement: uiSource }] },
+      resolve: { alias: [{ find: /^@gingliu\/ui$/, replacement: uiSource }] },
       // Same CSS pipeline as the library build: CSS Modules + Tailwind v4.
       css: { postcss: { plugins: [tailwindcss()] } },
     })

@@ -1,4 +1,4 @@
-import { Badge, type BadgeVariant } from "@class-ds/ui"
+import { Badge, type BadgeVariant } from "@gingliu/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowUpRight, BadgeCheck } from "lucide-react"
 

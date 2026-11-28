@@ -1,4 +1,4 @@
-import type * as UI from "@class-ds/ui"
+import type * as UI from "@gingliu/ui"
 import {
   Controls,
   Heading,
@@ -74,7 +74,7 @@ function ImportAndUse({ imports }: { imports: Export[] }) {
       </Markdown>
       <Source language="bash" code={`npm install ${packageName}`} dark />
       <Markdown>
-        {`Import the stylesheet once, at the root of your app, then import the component. The stylesheet has no CSS reset (use Tailwind's preflight or similar) and no fonts: set \`--font-sans\` in your app. For how to use the component, see the example and stories below; **Show code** under each one gives its source.`}
+        {`Import the stylesheet once, at the root of your app, then import the component. The stylesheet has no CSS reset (use Tailwind's preflight or similar) and no fonts: set \`--font-sans\` and \`--font-heading\` in your app. For how to use the component, see the example and stories below; **Show code** under each one gives its source.`}
       </Markdown>
       <Source
         language="tsx"

@@ -1,4 +1,4 @@
-import { ScrollArea, ScrollBar } from "@class-ds/ui"
+import { ScrollArea, ScrollBar } from "@gingliu/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import guideline from "../../../packages/ui/src/components/ScrollArea/ScrollArea.md?raw"

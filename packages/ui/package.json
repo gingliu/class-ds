@@ -1,6 +1,6 @@
 {
-  "name": "@class-ds/ui",
-  "version": "0.1.0",
+  "name": "@gingliu/ui",
+  "version": "1.0.0",
   "description": "React design-system components built on shadcn/ui and Radix, styled with CSS Modules and Tailwind CSS v4 tokens.",
   "keywords": [
     "react",

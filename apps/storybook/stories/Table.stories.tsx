@@ -9,7 +9,7 @@ import {
   TableHead,
   TableHeader,
   TableRow,
-} from "@class-ds/ui"
+} from "@gingliu/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ChevronDown } from "lucide-react"
 

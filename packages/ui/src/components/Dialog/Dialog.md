@@ -60,6 +60,10 @@ Dialog is built from parts. Dialog has **no variants and no sizes**.
 | Dialog footer      | Holds the action buttons, in a row on the right on wide screens and stacked full width on narrow ones.           |
 | Dialog close       | Closes the dialog when pressed. Wrap a `Button` in it with `asChild` for Cancel, or for an action that finishes. |
 
+**Advanced:** the overlay and the portal (the layer the dialog renders into)
+are also available as parts, for building your own dialog panel. Dialog
+content already includes both, so don't add them next to it.
+
 Props that matter:
 
 | Prop                                 | On             | What it does                                                                                                | Default     |

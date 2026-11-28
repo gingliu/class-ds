@@ -13,7 +13,7 @@ import {
   DialogTrigger,
   Input,
   Label,
-} from "@class-ds/ui"
+} from "@gingliu/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
 import guideline from "../../../packages/ui/src/components/Dialog/Dialog.md?raw"

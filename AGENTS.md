@@ -1,15 +1,16 @@
 ## Project purpose
 
-`@class-ds/ui` (`packages/ui`) is a React design-system library meant for
+`@gingliu/ui` (`packages/ui`) is a React design-system library meant for
 npm. Its components and tokens were copied on 2026-11-14 from the prototyping
 app in the sibling folder `../class-advanced-w1`. From that point this repo
 is the source of truth. The app keeps its own copy and nothing syncs the two,
 so change components here.
 
-- The first npm release (`0.1.0`, MIT) is prepared but not published.
-  `@class-ds/ui` is a placeholder name; it becomes `@<npm username>/ui` once
-  the user is logged in to npm. `npm login`, OTPs and `npm publish` are the
-  user's to run or approve.
+- The first npm release (`1.0.0`, MIT) is prepared but not published. The
+  scope is the user's npm username, which matches the GitHub account.
+  `npm login`, OTPs and `npm publish` are the user's to run or approve.
+- `1.0.0` makes the exports a public API: removing or renaming an export,
+  prop or variant needs a major version. Adding them doesn't.
 - `apps/storybook` is the visual check for the library (see "Storybook").
 
 ## Commands
@@ -20,11 +21,17 @@ Run from the repo root; scripts fan out to the workspaces.
   `format:check`, `build`, `build-storybook` and `check:pack` all pass.
   `check:components` fails when a component lacks its files, `.md`, story
   or export; `check:pack` fails when the tarball holds anything besides
-  `dist/`, `LICENSE`, `README.md` and `package.json`. There is no test
-  runner.
+  `dist/`, `LICENSE`, `README.md` and `package.json`, or misses a guideline
+  in `dist/docs/`. There is no test runner.
 - **CI:** `.github/workflows/ci.yml` runs the done gate on every pull request
-  into `main`, on the Node version in `.nvmrc`. Keep its steps and the done
-  gate in sync.
+  into `main` or `develop`, on the Node version in `.nvmrc`. Keep its steps
+  and the done gate in sync.
+- **Branch rules:** the GitHub ruleset "Protect main and develop" allows
+  changes to `main` and `develop` only through a PR, with the "Done gate"
+  check green, the branch up to date and every conversation resolved. No
+  direct or force pushes, no deletion, and no bypass, admins included. Keep
+  the job name "Done gate" in `ci.yml`, or the required check never reports
+  and every PR stays blocked.
 - `npm run storybook` serves Storybook on port 6006.
 - `npm run format` covers `.ts`, `.tsx`, `.css`, `.json` and `.md`.
 
@@ -34,7 +41,7 @@ Vite 8 library mode. These choices are easy to break:
 
 - **One stylesheet.** All CSS Modules are bundled into `dist/styles.css`
   (`cssCodeSplit: false`). The JS output imports no CSS; consumers import
-  `@class-ds/ui/styles.css` themselves.
+  `@gingliu/ui/styles.css` themselves.
 - **`src/index.ts` holds exports only.** The `prepend-global-styles` plugin
   adds `src/styles/index.css` at build time, so the layer order and tokens
   open the stylesheet. A CSS import in `index.ts` would leak into
@@ -131,7 +138,7 @@ overview stories for variants, sizes and states, laid out with the shared
 pieces in `stories/helpers.tsx`.
 
 - **Stories render the library source, not `dist`.** They import
-  `@class-ds/ui` like a consumer, but the Vite alias in `.storybook/main.ts`
+  `@gingliu/ui` like a consumer, but the Vite alias in `.storybook/main.ts`
   and the `paths` entry in `apps/storybook/tsconfig.json` point it at
   `packages/ui/src/index.ts`. Keep the two in sync. No library build is
   needed, and component edits hot-reload.
@@ -172,9 +179,11 @@ meta feeds it with `parameters: usage({ imports, guideline })`.
   from `packages/ui/package.json`, so the install and import lines never
   need editing by hand.
 - A usage guideline is `<Name>.md` beside the component in
-  `packages/ui/src/components/<Name>/`, and it is the only copy. The story
-  file imports it with `?raw` and passes it as `guideline`. Every component
-  has one; a new component gets one too.
+  `packages/ui/src/components/<Name>/`, and it is the only copy you edit.
+  The story file imports it with `?raw` and passes it as `guideline`, and
+  the build copies it to `dist/docs/<Name>.md` (the `copy-guidelines` plugin
+  in `vite.config.ts`), so it ships in the package and the README links to
+  it. Every component has one; a new component gets one too.
 
 **When a component's `.md` changes, update its story file in the same
 change:**
