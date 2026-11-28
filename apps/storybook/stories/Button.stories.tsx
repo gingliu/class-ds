@@ -3,6 +3,8 @@ import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ArrowRight, Plus, Trash2 } from "lucide-react"
 import { fn } from "storybook/test"
 
+import guideline from "../../../packages/ui/src/components/Button/Button.md?raw"
+import { usage } from "./docs-page"
 import { forced, forcedStates, Grid, Header, Row, Stack } from "./helpers"
 
 // `satisfies Record<…>` makes these lists fail type-checking when a variant or
@@ -35,6 +37,8 @@ const meta = {
   title: "Components/Button",
   component: Button,
   tags: ["autodocs"],
+  // Guideline: packages/ui/src/components/Button/Button.md
+  parameters: usage({ imports: ["Button"], guideline }),
   args: {
     children: "Button",
     variant: "default",

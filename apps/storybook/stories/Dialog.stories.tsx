@@ -16,6 +16,8 @@ import {
 } from "@class-ds/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
+import guideline from "../../../packages/ui/src/components/Dialog/Dialog.md?raw"
+import { usage } from "./docs-page"
 import { Stack } from "./helpers"
 
 const meta = {
@@ -31,6 +33,20 @@ const meta = {
     DialogClose,
   },
   tags: ["autodocs"],
+  // Guideline: packages/ui/src/components/Dialog/Dialog.md
+  parameters: usage({
+    imports: [
+      "Dialog",
+      "DialogTrigger",
+      "DialogContent",
+      "DialogHeader",
+      "DialogTitle",
+      "DialogDescription",
+      "DialogFooter",
+      "DialogClose",
+    ],
+    guideline,
+  }),
   args: {
     showCloseButton: true,
   },

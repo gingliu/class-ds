@@ -1,6 +1,8 @@
 import { ScrollArea, ScrollBar } from "@class-ds/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
+import guideline from "../../../packages/ui/src/components/ScrollArea/ScrollArea.md?raw"
+import { usage } from "./docs-page"
 import { frame } from "./helpers"
 
 const tags = Array.from({ length: 40 }, (_, i) => `v1.2.0-beta.${40 - i}`)
@@ -11,6 +13,8 @@ const meta = {
   component: ScrollArea,
   subcomponents: { ScrollBar },
   tags: ["autodocs"],
+  // Guideline: packages/ui/src/components/ScrollArea/ScrollArea.md
+  parameters: usage({ imports: ["ScrollArea", "ScrollBar"], guideline }),
   args: {
     type: "hover",
   },

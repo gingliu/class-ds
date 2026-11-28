@@ -1,0 +1,55 @@
+# Runs the AGENTS.md done gate on every pull request into main.
+# To block merging until it passes, make the "Done gate" check required in
+# GitHub: Settings → Branches → branch protection rule for main.
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to the same PR cancels the run still in progress.
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  STORYBOOK_DISABLE_TELEMETRY: 1
+
+jobs:
+  done-gate:
+    name: Done gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Components are complete
+        run: npm run check:components
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Formatting
+        run: npm run format:check
+
+      - name: Build the library
+        run: npm run build
+
+      - name: Build Storybook
+        run: npm run build-storybook
+
+      - name: Tarball holds only dist/, LICENSE, README.md, package.json
+        run: npm run check:pack

@@ -4,12 +4,16 @@ import { Input, Label } from "@class-ds/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Mail } from "lucide-react"
 
+import guideline from "../../../packages/ui/src/components/Label/Label.md?raw"
+import { usage } from "./docs-page"
 import { Caption, Stack } from "./helpers"
 
 const meta = {
   title: "Components/Label",
   component: Label,
   tags: ["autodocs"],
+  // Guideline: packages/ui/src/components/Label/Label.md
+  parameters: usage({ imports: ["Label"], guideline }),
   args: {
     children: "Email address",
   },

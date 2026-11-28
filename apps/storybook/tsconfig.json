@@ -2,7 +2,8 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true,
-    "types": ["node"],
+    // vite/client types `?raw` imports (the guideline .md files).
+    "types": ["node", "vite/client"],
     // Same as the Vite alias in .storybook/main.ts: type-check stories
     // against the library source, so no build is needed first.
     "paths": {

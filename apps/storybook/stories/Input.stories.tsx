@@ -3,6 +3,8 @@ import { type ComponentProps, useId } from "react"
 import { Input, Label } from "@class-ds/ui"
 import type { Meta, StoryObj } from "@storybook/react-vite"
 
+import guideline from "../../../packages/ui/src/components/Input/Input.md?raw"
+import { usage } from "./docs-page"
 import { forced, forcedStates, Grid, Row, Stack } from "./helpers"
 
 const types = [
@@ -21,6 +23,8 @@ const meta = {
   title: "Components/Input",
   component: Input,
   tags: ["autodocs"],
+  // Guideline: packages/ui/src/components/Input/Input.md
+  parameters: usage({ imports: ["Label", "Input"], guideline }),
   args: {
     type: "text",
     placeholder: "name@example.com",

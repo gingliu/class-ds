@@ -8,6 +8,8 @@ import {
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { Bold, Italic, Underline } from "lucide-react"
 
+import guideline from "../../../packages/ui/src/components/Tooltip/Tooltip.md?raw"
+import { usage } from "./docs-page"
 import { Grid, Header, Stack } from "./helpers"
 
 const sides = ["top", "right", "bottom", "left"] as const
@@ -18,6 +20,11 @@ const meta = {
   component: TooltipContent,
   subcomponents: { Tooltip, TooltipTrigger, TooltipProvider },
   tags: ["autodocs"],
+  // Guideline: packages/ui/src/components/Tooltip/Tooltip.md
+  parameters: usage({
+    imports: ["TooltipProvider", "Tooltip", "TooltipTrigger", "TooltipContent"],
+    guideline,
+  }),
   args: {
     children: "Add to library",
     side: "top",

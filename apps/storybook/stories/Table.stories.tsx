@@ -13,6 +13,8 @@ import {
 import type { Meta, StoryObj } from "@storybook/react-vite"
 import { ChevronDown } from "lucide-react"
 
+import guideline from "../../../packages/ui/src/components/Table/Table.md?raw"
+import { usage } from "./docs-page"
 import { Caption, forced, forcedStates } from "./helpers"
 
 const invoices = [
@@ -41,6 +43,20 @@ const meta = {
     TableCaption,
   },
   tags: ["autodocs"],
+  // Guideline: packages/ui/src/components/Table/Table.md
+  parameters: usage({
+    imports: [
+      "Table",
+      "TableCaption",
+      "TableHeader",
+      "TableBody",
+      "TableFooter",
+      "TableRow",
+      "TableHead",
+      "TableCell",
+    ],
+    guideline,
+  }),
   argTypes: {
     children: { control: false },
   },
