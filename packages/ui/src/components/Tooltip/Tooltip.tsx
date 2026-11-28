@@ -54,7 +54,10 @@ function TooltipContent({
         {...props}
       >
         {children}
-        <TooltipPrimitive.Arrow className={styles.arrow} />
+        <TooltipPrimitive.Arrow
+          data-slot="tooltip-arrow"
+          className={styles.arrow}
+        />
       </TooltipPrimitive.Content>
     </TooltipPrimitive.Portal>
   )
